@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "HospitIA — L'hospitalité augmentée",
-  description: "Concierge IA multilingue et plateforme de gestion pour hôtels indépendants en France et en Suisse.",
+  description: "Assistant IA multi-métiers pour les professionnels de l'hôtellerie.",
   applicationName: "HospitIA"
 };
 
