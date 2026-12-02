@@ -9,11 +9,10 @@ import type { HotelSummary } from "@/lib/auth";
 
 const navigation = [
   { href: "/dashboard", label: "Vue d'ensemble", icon: "⌂" },
-  { href: "/dashboard/concierge", label: "Concierge IA", icon: "✧" },
-  { href: "/dashboard/facts", label: "Base de connaissances", icon: "▤" },
-  { href: "/dashboard/rooms", label: "Hébergement", icon: "▦" },
-  { href: "/dashboard/requests", label: "Demandes clients", icon: "☷" },
-  { href: "/dashboard/stats", label: "Statistiques", icon: "▥" },
+  { href: "/dashboard/concierge", label: "Assistant IA", icon: "✧" },
+  { href: "/dashboard/facts", label: "Connaissances de l'hôtel", icon: "▤" },
+  { href: "/dashboard/requests", label: "Demandes & suivi", icon: "☷" },
+  { href: "/dashboard/stats", label: "Analyses", icon: "▥" },
   { href: "/dashboard/settings", label: "Paramètres", icon: "⚙" }
 ];
 
@@ -59,7 +58,7 @@ export function DashboardShell({ children, hotels, activeHotel, role, email }: {
               <span className={`grid h-7 w-7 place-items-center rounded-lg text-base ${active ? "text-[#D8C39B]" : "text-[#9B8052] group-hover:bg-white"}`}>{item.icon}</span>{item.label}
             </Link>;
           })}
-          <Link href={`/guest/${activeHotel.id}`} target="_blank" className="mt-6 flex items-center gap-3 rounded-xl border border-[#D8C9A9]/60 bg-[#F7F1E5] px-3 py-3 text-[13px] font-semibold text-[#806B45] transition hover:bg-[#F0E7D5]"><span className="grid h-7 w-7 place-items-center text-base">↗</span>Ouvrir la vue client</Link>
+          <Link href={`/guest/${activeHotel.id}`} target="_blank" className="mt-6 flex items-center gap-3 rounded-xl border border-[#D8C9A9]/60 bg-[#F7F1E5] px-3 py-3 text-[13px] font-semibold text-[#806B45] transition hover:bg-[#F0E7D5]"><span className="grid h-7 w-7 place-items-center text-base">↗</span>Voir l'assistant client</Link>
         </nav>
         <div className="border-t border-[#E9E5DC] pt-5">
           <p className="truncate text-xs font-semibold text-[#334B42]">{email || "Compte connecté"}</p>
@@ -72,16 +71,15 @@ export function DashboardShell({ children, hotels, activeHotel, role, email }: {
         <header className="sticky top-0 z-20 border-b border-[#E7E3D9] bg-[#FBFAF7]/95 px-4 py-4 backdrop-blur-xl md:px-9">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div className="md:hidden"><Brand /></div>
-            <div className="hidden md:block"><p className="text-[9px] font-semibold uppercase tracking-[.2em] text-[#9A8B6E]">Espace professionnel</p><p className="mt-1 font-serif text-lg">{activeHotel.name}</p></div>
+            <div className="hidden md:block"><p className="text-[9px] font-semibold uppercase tracking-[.2em] text-[#9A8B6E]">Copilote IA hôtelier</p><p className="mt-1 font-serif text-lg">{activeHotel.name}</p></div>
             <div className="flex items-center gap-3">
               {hotels.length > 1 && <select aria-label="Établissement" className="max-w-[170px] rounded-xl border border-[#E3DED2] bg-white px-3 py-2 text-xs md:hidden" value={activeHotel.id} onChange={(event) => switchHotel(event.target.value)} disabled={switching}>{hotels.map((hotel) => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}</select>}
-              <span className="hidden items-center gap-2 rounded-full border border-[#DCE8DC] bg-[#EFF5ED] px-3 py-2 text-[10px] font-semibold text-[#55785C] sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-[#789C76]"/> Établissement actif</span>
+              <span className="hidden items-center gap-2 rounded-full border border-[#DCE8DC] bg-[#EFF5ED] px-3 py-2 text-[10px] font-semibold text-[#55785C] sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-[#789C76]"/> Espace sécurisé</span>
               <span className="grid h-10 w-10 place-items-center rounded-full border border-[#D8C39B] bg-[#173B36] font-serif text-sm text-[#E4D2AD]">H</span>
             </div>
           </div>
           <nav className="mt-4 flex gap-1 overflow-x-auto pb-1 md:hidden">
             {navigation.map((item) => { const active = item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href); return <Link key={item.href} href={item.href} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${active ? "bg-[#173B36] text-white" : "bg-[#EFEEE8] text-[#65726A]"}`}>{item.label}</Link>; })}
-            <Link href={`/guest/${activeHotel.id}`} target="_blank" className="shrink-0 rounded-full bg-[#F2EBDd] px-3 py-2 text-xs font-semibold text-[#806B45]">Vue client ↗</Link>
           </nav>
         </header>
         {notice && <p role="alert" className="mx-auto mt-4 max-w-7xl px-6 text-sm text-red-600">{notice}</p>}
